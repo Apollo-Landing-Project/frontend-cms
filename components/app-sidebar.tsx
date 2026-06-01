@@ -74,11 +74,11 @@ const data = {
 					url: "/admin/content/news",
 					icon: Newspaper,
 				},
-				{
-					title: "News (CSR)",
-					url: "/admin/content/news/csr",
-					icon: Heart,
-				},
+				// {
+				// 	title: "News (CSR)",
+				// 	url: "/admin/content/news/csr",
+				// 	icon: Heart,
+				// },
 				{
 					title: "Report",
 					url: "/admin/content/report",

@@ -73,10 +73,12 @@ export default function ReportList() {
 		fetchData();
 	}, [fetchData]);
 
-	const handleDelete = async (id: string) => {
+	const handleDelete = async (id: string, hasNews: boolean) => {
 		const confirmed = await confirmDialog({
 			title: "Delete report?",
-			description: "Delete this report permanently?",
+			description: hasNews 
+                ? "This document (report) is connected to a news article. Deleting this document will ALSO permanently delete the connected news article. Are you sure?" 
+                : "Delete this report permanently?",
 			confirmText: "Delete",
 		});
 		if (!confirmed) return;
@@ -195,7 +197,7 @@ export default function ReportList() {
 								<Button
 									variant="ghost"
 									size="icon"
-									onClick={() => handleDelete(item.id)}
+									onClick={() => handleDelete(item.id, item.news && item.news.length > 0)}
 								>
 									<Trash2 size={16} className="text-red-500" />
 								</Button>

@@ -41,10 +41,12 @@ export default function NewsNewsList() {
         fetchData();
     }, []);
 
-    const handleDelete = async (id: string) => {
+    const handleDelete = async (id: string, hasReport: boolean) => {
         const confirmed = await confirmDialog({
             title: "Delete news?",
-            description: "Delete this news permanently?",
+            description: hasReport 
+                ? "This news is connected to a document (report). Deleting this news will ALSO permanently delete the connected document. Are you sure?" 
+                : "Delete this news permanently?",
             confirmText: "Delete",
         });
         if (!confirmed) return;
@@ -259,7 +261,7 @@ export default function NewsNewsList() {
                                         size="sm"
                                         className="h-8 text-xs text-red-500 hover:text-red-700 hover:bg-red-50"
                                         onClick={() =>
-                                            handleDelete(item.id)
+                                            handleDelete(item.id, !!item.report_id)
                                         }
                                     >
                                         <Trash2 size={14} />

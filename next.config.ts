@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
 			{
 				protocol: "http",
 				hostname: "localhost",
-				port: "5000", // The port your backend is running on
+				port: "5050", // The port your backend is running on
 				pathname: "/**", // Allow all paths
 			},
 			{
