@@ -522,7 +522,7 @@ export default function ReportForm({
 								<FileText size={14} />
 								Current file:
 								<a
-									href={existingFileUrl}
+									href={`${process.env.NEXT_PUBLIC_API_URL}/client/download/${initialData.id}`}
 									target="_blank"
 									className="text-blue-600 hover:underline truncate max-w-[300px]"
 								>

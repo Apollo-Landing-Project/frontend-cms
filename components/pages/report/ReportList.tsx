@@ -177,7 +177,7 @@ export default function ReportList() {
 												{item.original_filename || item.file_url.split("/").pop()}
 											</p>
 											<a
-												href={item.file_url}
+												href={`${process.env.NEXT_PUBLIC_API_URL}/client/download/${item.id}`}
 												target="_blank"
 												rel="noopener noreferrer"
 												className="text-[10px] text-blue-600 hover:underline flex items-center gap-1"

@@ -706,7 +706,7 @@ export default function NewsNewsForm({
 										<div className="flex items-center gap-2 mt-2 p-2 bg-slate-100 rounded text-sm text-slate-600">
 											<FileText size={14} />
 											Current file:
-											<a href={existingReportFileUrl} target="_blank" className="text-blue-600 hover:underline truncate max-w-[300px]">
+											<a href={`${process.env.NEXT_PUBLIC_API_URL}/client/download/${initialData.report.id}`} target="_blank" className="text-blue-600 hover:underline truncate max-w-[300px]">
 												{existingReportOriginalFilename || existingReportFileUrl.split("/").pop()}
 											</a>
 										</div>
