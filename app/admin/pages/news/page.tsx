@@ -1,5 +1,4 @@
 import { AppSidebar } from "@/components/app-sidebar";
-import HomePageList from "@/components/pages/home/HomePage";
 import NewsPageList from "@/components/pages/news/NewsPageList";
 import {
 	Breadcrumb,

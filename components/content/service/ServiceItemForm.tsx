@@ -17,6 +17,7 @@ import {
 	ArrowLeft,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { getCroppedImg } from "@/utils/canvasUtils";
 
 import { Button } from "@/components/ui/button";
@@ -25,9 +26,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageUploadField } from "@/components/forms/FormComponents";
-import { CropImageDialog } from "@/components/ui/crop-image-dialog";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+
+const CropImageDialog = dynamic(
+	() =>
+		import("@/components/ui/crop-image-dialog").then(
+			(mod) => mod.CropImageDialog,
+		),
+	{ ssr: false },
+);
 
 // --- 1. SCHEMA VALIDATION ---
 const formSchema = z.object({

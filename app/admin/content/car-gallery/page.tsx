@@ -1,6 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import CarGalleryList from "@/components/content/car-gallery/CarGalleryList";
-import ServiceItemList from "@/components/content/service/ServicesList";
 import {
 	Breadcrumb,
 	BreadcrumbItem,

@@ -1,4 +1,3 @@
-"use client";
 import { AppSidebar } from "@/components/app-sidebar";
 import UpdatePartner from "@/components/content/partner/PartnerUpdate";
 import {

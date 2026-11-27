@@ -1,4 +1,3 @@
-"use client";
 import { AppSidebar } from "@/components/app-sidebar";
 import UpdateShares from "@/components/content/shares/SharesUpdate";
 import {

@@ -7,13 +7,13 @@ import * as z from "zod";
 import toast from "react-hot-toast";
 import { Loader2, ArrowLeft, Sparkles, User, UploadCloud, FileText, Trash2, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { getCroppedImg } from "@/utils/canvasUtils";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageUploadField, FormInput } from "@/components/forms/FormComponents";
-import { CropImageDialog } from "@/components/ui/crop-image-dialog";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -22,7 +22,22 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import Tiptap from "@/components/ui/Tiptap";
+const Tiptap = dynamic(() => import("@/components/ui/Tiptap"), {
+	ssr: false,
+	loading: () => (
+		<div className="rounded-md border p-3 text-sm text-muted-foreground">
+			Loading editor…
+		</div>
+	),
+});
+
+const CropImageDialog = dynamic(
+	() =>
+		import("@/components/ui/crop-image-dialog").then(
+			(mod) => mod.CropImageDialog,
+		),
+	{ ssr: false },
+);
 
 // --- SCHEMA ---
 const formSchema = z.object({

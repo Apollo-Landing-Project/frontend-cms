@@ -17,12 +17,10 @@ import {
     Sparkles,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { format } from "date-fns";
-import Tiptap from "@/components/ui/Tiptap";
 import { getCroppedImg } from "@/utils/canvasUtils";
 import { ImageUploadField } from "@/components/forms/FormComponents";
-import { CropImageDialog } from "@/components/ui/crop-image-dialog";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,6 +41,23 @@ import {
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+
+const Tiptap = dynamic(() => import("@/components/ui/Tiptap"), {
+	ssr: false,
+	loading: () => (
+		<div className="rounded-md border p-3 text-sm text-muted-foreground">
+			Loading editor…
+		</div>
+	),
+});
+
+const CropImageDialog = dynamic(
+	() =>
+		import("@/components/ui/crop-image-dialog").then(
+			(mod) => mod.CropImageDialog,
+		),
+	{ ssr: false },
+);
 
 // --- VALIDATION SCHEMA ---
 const formSchema = z.object({

@@ -1,7 +1,5 @@
-"use client";
 import { AppSidebar } from "@/components/app-sidebar";
 import UpdateCarGallery from "@/components/content/car-gallery/CarGalleryUpdate";
-import UpdateServiceItem from "@/components/content/service/ServiceItemUpdate";
 import {
 	Breadcrumb,
 	BreadcrumbItem,

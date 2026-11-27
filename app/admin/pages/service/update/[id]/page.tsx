@@ -1,4 +1,3 @@
-"use client";
 import { AppSidebar } from "@/components/app-sidebar";
 import UpdateServicePage from "@/components/pages/service/UpdateServicePage";
 import {

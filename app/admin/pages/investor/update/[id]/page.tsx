@@ -1,4 +1,3 @@
-"use client";
 import { AppSidebar } from "@/components/app-sidebar";
 import UpdateInvestorPage from "@/components/pages/investor/UpdateInvestorPage";
 import {
